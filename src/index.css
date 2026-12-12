@@ -1,0 +1,358 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root,
+html[data-theme="dark-orange"] {
+  --bg-canvas: #0D0C0B;
+  --bg-card: #151312;
+  --bg-elevated: #1E1B19;
+  --bg-input: #1A1715;
+  --bg-header: rgba(13, 12, 11, 0.90);
+  --bg-nav: rgba(21, 19, 18, 0.94);
+  --border-hairline: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.14);
+  --text-primary: #FAF8F6;
+  --text-secondary: #B8B0A8;
+  --text-muted: #847C75;
+  --accent: #EA580C;
+  --accent-dark: #9A3412;
+  --accent-hover: #C2410C;
+  --accent-warm: #FB923C;
+  --accent-tint: rgba(234, 88, 12, 0.14);
+  --accent-tint-border: rgba(234, 88, 12, 0.34);
+  color-scheme: dark;
+}
+
+html[data-theme="oled-black"] {
+  --bg-canvas: #000000;
+  --bg-card: #0E0E10;
+  --bg-elevated: #17171A;
+  --bg-input: #121215;
+  --bg-header: rgba(0, 0, 0, 0.92);
+  --bg-nav: rgba(10, 10, 12, 0.96);
+  --border-hairline: rgba(255, 255, 255, 0.11);
+  --border-strong: rgba(255, 255, 255, 0.18);
+  --text-primary: #FFFFFF;
+  --text-secondary: #B4B4BC;
+  --text-muted: #7C7C85;
+  --accent: #EA580C;
+  --accent-dark: #9A3412;
+  --accent-hover: #C2410C;
+  --accent-warm: #FB923C;
+  --accent-tint: rgba(234, 88, 12, 0.16);
+  --accent-tint-border: rgba(234, 88, 12, 0.38);
+  color-scheme: dark;
+}
+
+html[data-theme="paper-light"] {
+  --bg-canvas: #F8F6F4;
+  --bg-card: #FFFFFF;
+  --bg-elevated: #F1EEEB;
+  --bg-input: #F4F1EE;
+  --bg-header: rgba(248, 246, 244, 0.92);
+  --bg-nav: rgba(255, 255, 255, 0.95);
+  --border-hairline: rgba(24, 24, 27, 0.09);
+  --border-strong: rgba(24, 24, 27, 0.16);
+  --text-primary: #18181B;
+  --text-secondary: #52525B;
+  --text-muted: #71717A;
+  --accent: #EA580C;
+  --accent-dark: #9A3412;
+  --accent-hover: #C2410C;
+  --accent-warm: #FB923C;
+  --accent-tint: rgba(234, 88, 12, 0.10);
+  --accent-tint-border: rgba(234, 88, 12, 0.28);
+  color-scheme: light;
+}
+
+html,
+body {
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior-y: contain;
+}
+
+/* Strict Global Text-Selection Lock (prevents mobile Chrome long-press selection handles & dictionary popup) */
+html,
+body,
+#root,
+#root * {
+  -webkit-user-select: none !important;
+  user-select: none !important;
+  -webkit-touch-callout: none !important;
+}
+
+input,
+textarea,
+[contenteditable="true"],
+[data-selectable="true"],
+#root input,
+#root textarea,
+#root [contenteditable="true"],
+#root [contenteditable="true"] *,
+#root [data-selectable="true"],
+#root [data-selectable="true"] * {
+  -webkit-user-select: text !important;
+  user-select: text !important;
+  -webkit-touch-callout: default !important;
+}
+
+html[dir="rtl"] body {
+  font-family: "Alexandria", system-ui, -apple-system, sans-serif;
+}
+
+html[dir="ltr"] body {
+  font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Smooth CSS Grid Push Accordion */
+.accordion-grid {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows 280ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.accordion-grid[data-open="true"] {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.accordion-inner {
+  overflow: hidden;
+  min-height: 0;
+}
+
+/* Modal & Bottom Sheet Smooth Entrance */
+@keyframes zimamBackdropEnter {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes zimamSheetEnter {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.zimam-backdrop-enter {
+  animation: zimamBackdropEnter 240ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.zimam-sheet-enter {
+  animation: zimamSheetEnter 280ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Focus Halo gentle pulse */
+@keyframes zimamHaloPulse {
+  0%, 100% {
+    box-shadow: 0 0 0 2px rgba(234, 88, 12, 0.85), 0 0 18px rgba(234, 88, 12, 0.32);
+  }
+  50% {
+    box-shadow: 0 0 0 2px rgba(251, 146, 60, 0.95), 0 0 24px rgba(234, 88, 12, 0.48);
+  }
+}
+
+.zimam-focus-halo {
+  box-shadow: 0 0 0 2px rgba(234, 88, 12, 0.88), 0 0 18px rgba(234, 88, 12, 0.35);
+  animation: zimamHaloPulse 2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .accordion-grid {
+    transition: none;
+  }
+  .zimam-backdrop-enter,
+  .zimam-sheet-enter,
+  .zimam-focus-halo,
+  .zimam-splash-halo,
+  .zimam-splash-frame,
+  .zimam-splash-clipboard,
+  .zimam-splash-crown,
+  .zimam-splash-reveal,
+  .zimam-splash-pixel,
+  .zimam-splash-wordmark {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+/* =========================================================
+   ZIMAM 1500ms 5-Stage GPU-Composited Splash Choreography
+   (Animates strictly transform and opacity at 60fps)
+   ========================================================= */
+
+/* Stage 1 (0-250ms): Soft radial #EA580C ambient glow */
+@keyframes zimamSplashHalo {
+  0% {
+    opacity: 0;
+    transform: scale(0.72);
+  }
+  100% {
+    opacity: 0.22;
+    transform: scale(1);
+  }
+}
+
+/* Stage 1 (0-250ms): Rounded-square #EA580C icon card scales smoothly 0.78 -> 1.0 */
+@keyframes zimamSplashFrame {
+  0% {
+    opacity: 0;
+    transform: scale(0.78);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Stage 2 (200-550ms): 45°-tilted white clipboard & crown glide diagonally into position */
+@keyframes zimamSplashClipboard {
+  0% {
+    opacity: 0;
+    transform: translate(-10px, 10px);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(0, 0);
+  }
+}
+
+/* Stage 2 (260-550ms): 3-point crown gentle settle */
+@keyframes zimamSplashCrown {
+  0% {
+    opacity: 0;
+    transform: scale(0.88);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Stage 3 (500-850ms): Checkmarks & parallel roster lines fade/scale in cleanly */
+@keyframes zimamSplashReveal {
+  0% {
+    opacity: 0;
+    transform: scale(0.88);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Stage 4 (800-1150ms): 5 bottom-left pixels pop outward toward bottom-left corner */
+@keyframes zimamSplashPixelPop {
+  0% {
+    opacity: 0;
+    transform: translate(6px, -6px) scale(0.4);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(0, 0) scale(1);
+  }
+}
+
+/* Stage 5 (1100-1350ms): Wordmark fade & slide up */
+@keyframes zimamSplashWordmark {
+  0% {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Stage 5 (1350-1500ms): Clean cross-fade exit */
+@keyframes zimamSplashExit {
+  0% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+.zimam-splash-halo {
+  will-change: transform, opacity;
+  animation: zimamSplashHalo 250ms cubic-bezier(0.22, 1, 0.36, 1) 0ms both;
+}
+
+.zimam-splash-frame {
+  will-change: transform, opacity;
+  animation: zimamSplashFrame 250ms cubic-bezier(0.22, 1, 0.36, 1) 0ms both;
+}
+
+.zimam-splash-clipboard {
+  will-change: transform, opacity;
+  animation: zimamSplashClipboard 350ms cubic-bezier(0.22, 1, 0.36, 1) 200ms both;
+}
+
+.zimam-splash-crown {
+  transform-box: fill-box;
+  transform-origin: 50% 88%;
+  will-change: transform, opacity;
+  animation: zimamSplashCrown 290ms cubic-bezier(0.22, 1, 0.36, 1) 260ms both;
+}
+
+.zimam-splash-reveal {
+  transform-box: fill-box;
+  transform-origin: center;
+  will-change: transform, opacity;
+  animation-name: zimamSplashReveal;
+  animation-duration: 210ms;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  animation-fill-mode: both;
+}
+
+.zimam-splash-pixel {
+  transform-box: fill-box;
+  transform-origin: center;
+  will-change: transform, opacity;
+  animation-name: zimamSplashPixelPop;
+  animation-duration: 200ms;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  animation-fill-mode: both;
+}
+
+.zimam-splash-wordmark {
+  will-change: transform, opacity;
+  animation: zimamSplashWordmark 240ms cubic-bezier(0.22, 1, 0.36, 1) 1100ms both;
+}
+
+.zimam-splash-overlay {
+  will-change: opacity;
+  animation: zimamSplashExit 150ms cubic-bezier(0.22, 1, 0.36, 1) 1350ms both;
+}
+
+/* Hide horizontal scrollbar in filter strips while keeping scrollability */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}

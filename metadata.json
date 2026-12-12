@@ -1,0 +1,8 @@
+{
+  "name": "Remix زِمام — Zimam",
+  "description": "منظومة MIRVA لقيادة وتنظيم الدفعة الجامعية محلياً بالكامل — السجل الذكي، جرد الحضور والتسليمات، المشاريع والمالية.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

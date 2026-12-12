@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "app.vercel.zimam_psi.twa",
+        "sha256_cert_fingerprints": ["A2:82:F0:A9:C7:F7:20:52:4E:BB:73:49:81:4A:F0:A5:2F:80:48:10:79:FA:8A:D7:73:26:C5:76:31:27:0C:96"]
+      }
+    }]
